@@ -42,9 +42,25 @@ sync_chromium() {
 }
 
 set_keys() {
-    mkdir -p $SCRIPT_DIR/keys
-    echo $LOCAL_TEST_JKS | base64 -d > $SCRIPT_DIR/keys/local.properties
-    echo $STORE_TEST_JKS | base64 -d > $SCRIPT_DIR/keys/test.jks
+    mkdir -p "$SCRIPT_DIR/keys"
+    if [[ -n "${LOCAL_TEST_JKS:-}" && -n "${STORE_TEST_JKS:-}" ]]; then
+        printf '%s' "$LOCAL_TEST_JKS" | base64 -d > "$SCRIPT_DIR/keys/local.properties"
+        printf '%s' "$STORE_TEST_JKS" | base64 -d > "$SCRIPT_DIR/keys/test.jks"
+    else
+        echo "WARNING: Using a temporary test-signing key. This APK cannot be updated by a later build signed with a different key."
+        command -v keytool >/dev/null 2>&1 || { echo "keytool is required to create a temporary test key"; return 1; }
+        local test_password
+        test_password=$(openssl rand -hex 18)
+        keytool -genkeypair -noprompt -keystore "$SCRIPT_DIR/keys/test.jks" \
+            -storepass "$test_password" -keypass "$test_password" \
+            -alias nova-temporary-test -keyalg RSA -keysize 2048 -validity 3650 \
+            -dname "CN=Nova Browser Temporary Test"
+        cat > "$SCRIPT_DIR/keys/local.properties" <<EOF
+keyAlias=nova-temporary-test
+keyPassword=$test_password
+storePassword=$test_password
+EOF
+    fi
     unset LOCAL_TEST_JKS
     unset STORE_TEST_JKS
 }
