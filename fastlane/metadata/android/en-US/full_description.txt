@@ -1,22 +1,14 @@
-A secure and fully open-source, Chromium-based web browser with support for extensions. Manifest V2 (MV2) extensions are supported. To maintain a fast and native experience for everyone, advanced features are modularized into Titanium Extension for Android.
+Nova Browser is an independent Android browser built on Chromium and the Titanium/Vanadium open-source foundation.
 
-You can install extensions from the following sources:
-- Chrome Web Store (Recommended)
-- Opera Add-ons
-- Microsoft Edge Add-ons
+What Nova aims to provide:
+- Modern Chromium web compatibility.
+- A clean Android browsing experience.
+- Tab management, bookmarks, browsing history, and downloads inherited from Chromium.
+- Support for compatible browser extensions, subject to Chromium's security and compatibility rules.
+- Privacy and security protections based on Chromium and Vanadium.
 
-You can also install from local CRX (or ZIP) file in the options page of the built-in Titanium Extension for Android. Additionally, you can load an unpacked extension manually for testing purposes by navigating to "chrome://extensions". Enable "Developer mode", select "Load unpacked", and choose the folder containing the extension.
+Extension availability and compatibility can vary. Manifest V2 extensions are not enabled by default; prefer actively maintained Manifest V3 extensions. Install extensions only from sources you trust.
 
-Using Extensions
-- To run an extension in Incognito (OTR) mode, go to "Manage extensions", find the extension, select "Details", and turn on "Allow in Incognito".
-- For advanced features including external download manager, enhanced dark mode, and additional privacy options, you can use the built-in Titanium Extension for Android.
+Nova Browser is an independent project. It is not affiliated with Google, GrapheneOS, or the Titanium Browser maintainers.
 
-Debug URLs
-- To view and access them, use "chrome://chrome-urls". For "Experiments", use "chrome://flags".
-
-WebRTC IP Policy
-- Available under "Privacy and security" in Settings. If you experience issues with WebRTC due to IPs being shielded by default, try changing it to "Default public interface only", or "Default".
-
-Titanium Extension for Android is also available at https://github.com/jqssun/android-titanium-extension
-
-Titanium Browser for Android is under the GPL-2.0 license at https://github.com/jqssun/android-titanium-browser
+Nova retains the applicable open-source licenses and notices from Chromium, Vanadium, and Titanium. See the repository's LICENSE and upstream notices for details.
