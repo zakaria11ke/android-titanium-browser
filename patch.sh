@@ -92,7 +92,6 @@ sed -i 's|touch-action: none;|touch-action: pan-y;|' chrome/browser/resources/ex
 
 # ext: mv2
 sed -i 's|uncompiled_sources_ = \[|&\n  "browser_action.json",\n  "page_action.json",|' chrome/common/extensions/api/api_sources.gni
-sed -i 's/api::webstore_private::MV2DeprecationStatus::kHardDisable)));/api::webstore_private::MV2DeprecationStatus::kNone)));/' extensions/browser/api/webstore_private/webstore_private_api.cc
 
 # ext: off store
 sed -i '/^bool OffStoreInstallAllowedByPrefs(/a\for (const char* d : {"addons.opera.com", "operacdn.com", "microsoftedge.microsoft.com", "edge.microsoft.com", "delivery.mp.microsoft.com"}) if (item.GetURL().DomainIs(d) || item.GetReferrerUrl().DomainIs(d)) return true;' chrome/browser/download/download_crx_util.cc
@@ -199,11 +198,11 @@ import re
 path = Path("chrome/app/chromium_strings.grd")
 source = path.read_text()
 source, product_count = re.subn(
-    r'(<message name="IDS_PRODUCT_NAME"[^>]*>\\s*)Chromium(\\s*</message>)',
-    r'\\1Nova Browser\\2', source, count=1)
+    r'(<message name="IDS_PRODUCT_NAME"[^>]*>\s*)Chromium(\s*</message>)',
+    r'\1Nova Browser\2', source, count=1)
 source, short_count = re.subn(
-    r'(<message name="IDS_SHORT_PRODUCT_NAME"[^>]*>\\s*)Chromium(\\s*</message>)',
-    r'\\1Nova\\2', source, count=1)
+    r'(<message name="IDS_SHORT_PRODUCT_NAME"[^>]*>\s*)Chromium(\s*</message>)',
+    r'\1Nova\2', source, count=1)
 if product_count != 1 or short_count != 1:
     raise SystemExit("Could not safely locate Chromium product-name strings")
 path.write_text(source)
