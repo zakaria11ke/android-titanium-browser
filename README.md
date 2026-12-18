@@ -26,7 +26,3 @@ Release builds must be signed with a persistent private signing key. Never commi
 ## Credits and license
 
 Nova retains the upstream project's licensing and notices. The original Titanium Browser, GrapheneOS Vanadium, and Chromium contributors retain their respective copyrights and attribution. See [LICENSE](LICENSE) and the upstream projects for details.
-
-## Automated test builds
-
-Pushes to `nova/**` are configured to produce installable test artifacts through GitHub Actions. These builds use a temporary signing key unless persistent signing secrets are configured; APKs signed with temporary keys cannot be updated by a later differently signed build.
