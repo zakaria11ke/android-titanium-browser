@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 source common.sh
 set_keys
 install_deps
